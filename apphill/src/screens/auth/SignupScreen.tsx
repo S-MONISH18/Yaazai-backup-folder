@@ -86,7 +86,7 @@ export default function SignupScreen({ navigation }: any) {
           {step === 1 ? (
             <Animated.View entering={FadeInRight} exiting={FadeOutLeft} style={styles.stepView}>
               <Text style={styles.title}>Create Account</Text>
-              <Text style={styles.subtitle}>Join the SmartHill community</Text>
+              <Text style={styles.subtitle}>Join the Yaazai community</Text>
 
               <Text style={styles.label}>Select your role</Text>
               <View style={styles.roleGrid}>

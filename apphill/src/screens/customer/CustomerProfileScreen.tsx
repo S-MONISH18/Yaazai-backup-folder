@@ -110,9 +110,9 @@ export default function CustomerProfileScreen() {
           <View style={styles.divider} />
           <MenuOption icon="🔒" label="Privacy & Security" onPress={() => Alert.alert('Coming Soon', 'Privacy settings coming soon.')} />
           <View style={styles.divider} />
-          <MenuOption icon="❓" label="Help & Support" onPress={() => Alert.alert('Support', 'Contact: support@smarthill.in')} />
+          <MenuOption icon="❓" label="Help & Support" onPress={() => Alert.alert('Support', 'Contact: support@yaazai.in')} />
           <View style={styles.divider} />
-          <MenuOption icon="ℹ️" label="About App" onPress={() => Alert.alert('SmartHill', 'Version 1.0.0\nPremium Agri-Logistics Platform')} />
+          <MenuOption icon="ℹ️" label="About App" onPress={() => Alert.alert('Yaazai', 'Version 1.0.0\nPremium Agri-Logistics Platform')} />
         </View>
 
         {/* ── Buttons ── */}
@@ -122,7 +122,7 @@ export default function CustomerProfileScreen() {
           </TouchableOpacity>
         </View>
 
-        <Text style={styles.version}>SmartHill v1.0.0</Text>
+        <Text style={styles.version}>Yaazai v1.0.0</Text>
       </ScrollView>
     </SafeAreaView>
   );

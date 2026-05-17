@@ -1,6 +1,7 @@
 import React from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import colors from '../../theme/colors';
 import spacing from '../../theme/spacing';
 import typography from '../../theme/typography';
@@ -29,6 +30,8 @@ const requests = [
 ];
 
 export default function RentalRequestsScreen() {
+  const navigation = useNavigation<any>();
+
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <ScrollView contentContainerStyle={styles.content}>
@@ -63,7 +66,10 @@ export default function RentalRequestsScreen() {
             </View>
 
             <View style={styles.actionRow}>
-              <TouchableOpacity style={styles.acceptButton}>
+              <TouchableOpacity 
+                style={styles.acceptButton}
+                onPress={() => navigation.navigate('DriverHome', { screen: 'ActiveTrip' })}
+              >
                 <Text style={styles.acceptText}>Accept</Text>
               </TouchableOpacity>
 

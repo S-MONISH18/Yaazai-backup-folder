@@ -1,12 +1,16 @@
 import React, { useState } from 'react';
-import { ScrollView, Text, StyleSheet, View, Alert, StatusBar, TouchableOpacity } from 'react-native';
+import { ScrollView, Text, StyleSheet, View, Alert, StatusBar, TouchableOpacity, Modal } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Icon from 'react-native-vector-icons/Feather';
 import colors from '../../theme/colors';
 import spacing from '../../theme/spacing';
 import AppCard from '../../components/AppCard';
 import InputField from '../../components/InputField';
 
+const CATEGORIES = ['Vegetable', 'Fruits', 'Greens', 'Flowers'];
+
 export default function SellProductsScreen() {
+  const [showCategoryModal, setShowCategoryModal] = useState(false);
   const [form, setForm] = useState({
     productName: '',
     category: '',
@@ -55,12 +59,19 @@ export default function SellProductsScreen() {
           />
           <View style={styles.row}>
             <View style={styles.colLeft}>
-              <InputField
-                label="Category *"
-                placeholder="Vegetable"
-                value={form.category}
-                onChangeText={value => updateField('category', value)}
-              />
+              <View style={styles.dropdownWrapper}>
+                <Text style={styles.label}>Category *</Text>
+                <TouchableOpacity 
+                  style={styles.inputContainer} 
+                  onPress={() => setShowCategoryModal(true)}
+                  activeOpacity={0.7}
+                >
+                  <Text style={[styles.inputText, !form.category && styles.placeholderText]}>
+                    {form.category || 'Select'}
+                  </Text>
+                  <Icon name="chevron-down" size={18} color={colors.textSecondary} />
+                </TouchableOpacity>
+              </View>
             </View>
             <View style={styles.colRight}>
               <InputField
@@ -99,6 +110,41 @@ export default function SellProductsScreen() {
           </TouchableOpacity>
         </AppCard>
       </ScrollView>
+
+      <Modal
+        visible={showCategoryModal}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowCategoryModal(false)}
+      >
+        <TouchableOpacity 
+          style={styles.modalOverlay} 
+          activeOpacity={1} 
+          onPress={() => setShowCategoryModal(false)}
+        >
+          <View style={styles.modalContent}>
+            <Text style={styles.modalTitle}>Select Category</Text>
+            {CATEGORIES.map((cat) => (
+              <TouchableOpacity
+                key={cat}
+                style={styles.modalOption}
+                onPress={() => {
+                  updateField('category', cat);
+                  setShowCategoryModal(false);
+                }}
+              >
+                <Text style={[
+                  styles.modalOptionText,
+                  form.category === cat && styles.modalOptionTextSelected
+                ]}>
+                  {cat}
+                </Text>
+                {form.category === cat && <Icon name="check" size={20} color={colors.primary} />}
+              </TouchableOpacity>
+            ))}
+          </View>
+        </TouchableOpacity>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -153,5 +199,80 @@ const styles = StyleSheet.create({
     color: '#FFF',
     fontSize: 16,
     fontWeight: '800',
+  },
+  dropdownWrapper: {
+    marginBottom: spacing.md,
+    width: '100%',
+  },
+  label: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: colors.textSecondary,
+    marginBottom: spacing.xs,
+    marginLeft: 2,
+  },
+  inputContainer: {
+    minHeight: 52,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+    borderRadius: 12,
+    backgroundColor: '#FFFFFF',
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: spacing.md,
+    justifyContent: 'space-between',
+  },
+  inputText: {
+    flex: 1,
+    color: colors.text,
+    fontSize: 15,
+    fontWeight: '500',
+  },
+  placeholderText: {
+    color: '#9CA3AF',
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: spacing.lg,
+  },
+  modalContent: {
+    width: '100%',
+    backgroundColor: '#FFF',
+    borderRadius: 20,
+    padding: spacing.md,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.1,
+    shadowRadius: 20,
+    elevation: 10,
+  },
+  modalTitle: {
+    fontSize: 18,
+    fontWeight: '800',
+    color: colors.text,
+    marginBottom: spacing.sm,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.xs,
+  },
+  modalOption: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 14,
+    paddingHorizontal: spacing.sm,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F3F4F6',
+  },
+  modalOptionText: {
+    fontSize: 16,
+    color: colors.text,
+    fontWeight: '500',
+  },
+  modalOptionTextSelected: {
+    color: colors.primary,
+    fontWeight: '700',
   },
 });

@@ -21,8 +21,8 @@ export default function RegisterVehicleScreen() {
     vehicleNumber: '',
     horsepower: '',
     fuelType: '',
-    hourlyRate: '',
-    dailyRate: '',
+    pricePerKm: '',
+    pricePerTon: '',
   });
 
   const handleSubmit = () => {
@@ -35,8 +35,8 @@ export default function RegisterVehicleScreen() {
       'vehicleNumber',
       'horsepower',
       'fuelType',
-      'hourlyRate',
-      'dailyRate',
+      'pricePerKm',
+      'pricePerTon',
     ];
 
     const missingFields = requiredFields.filter(field => !formData[field]);
@@ -146,37 +146,37 @@ export default function RegisterVehicleScreen() {
             <View style={styles.row}>
               <View style={styles.halfField}>
                 <InputField
-                  label="Hourly Rate (₹) *"
-                  placeholder="500"
-                  value={formData.hourlyRate}
-                  onChangeText={value => updateFormData('hourlyRate', value)}
+                  label="Price per Kilometer (₹) *"
+                  placeholder="15"
+                  value={formData.pricePerKm}
+                  onChangeText={value => updateFormData('pricePerKm', value)}
                   keyboardType="numeric"
-                  icon={<Icon name="clock-outline" size={20} color={colors.textSecondary} />}
+                  icon={<Icon name="road-variant" size={20} color={colors.textSecondary} />}
                 />
               </View>
               <View style={styles.halfField}>
                 <InputField
-                  label="Daily Rate (₹) *"
-                  placeholder="3500"
-                  value={formData.dailyRate}
-                  onChangeText={value => updateFormData('dailyRate', value)}
+                  label="Ton per Price (₹) *"
+                  placeholder="1000"
+                  value={formData.pricePerTon}
+                  onChangeText={value => updateFormData('pricePerTon', value)}
                   keyboardType="numeric"
-                  icon={<Icon name="calendar" size={20} color={colors.textSecondary} />}
+                  icon={<Icon name="weight" size={20} color={colors.textSecondary} />}
                 />
               </View>
             </View>
 
-            {formData.hourlyRate && formData.dailyRate ? (
+            {formData.pricePerKm && formData.pricePerTon ? (
               <View style={styles.pricePreview}>
                 <Text style={[typography.bodySmall, styles.previewLabel]}>Price Preview</Text>
                 <View style={styles.previewRow}>
                   <View style={styles.previewItem}>
-                    <Text style={[typography.caption, styles.previewType]}>Hourly</Text>
-                    <Text style={[typography.h4, styles.previewPrice]}>₹{formData.hourlyRate}</Text>
+                    <Text style={[typography.caption, styles.previewType]}>Per Km</Text>
+                    <Text style={[typography.h4, styles.previewPrice]}>₹{formData.pricePerKm}</Text>
                   </View>
                   <View style={styles.previewItem}>
-                    <Text style={[typography.caption, styles.previewType]}>Daily</Text>
-                    <Text style={[typography.h4, styles.previewPrice]}>₹{formData.dailyRate}</Text>
+                    <Text style={[typography.caption, styles.previewType]}>Per Ton</Text>
+                    <Text style={[typography.h4, styles.previewPrice]}>₹{formData.pricePerTon}</Text>
                   </View>
                 </View>
               </View>

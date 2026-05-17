@@ -15,6 +15,7 @@ import SellProductsScreen from '../screens/farmer/SellProductsScreen';
 import FarmerProfileScreen from '../screens/farmer/FarmerProfileScreen';
 import BookVehicleScreen from '../screens/driver/BookVehicleScreen';
 import MyProductsScreen from '../screens/farmer/MyProductsScreen';
+import PendingOrdersScreen from '../screens/farmer/PendingOrdersScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -50,6 +51,10 @@ function HomeStack() {
       <Stack.Screen
         name="MyProducts"
         component={MyProductsScreen}
+      />
+      <Stack.Screen
+        name="PendingOrders"
+        component={PendingOrdersScreen}
       />
     </Stack.Navigator>
   );

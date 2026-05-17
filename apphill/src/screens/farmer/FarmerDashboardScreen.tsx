@@ -25,9 +25,9 @@ export default function FarmerDashboardScreen({ navigation }: any) {
   const activeTrip = ACTIVE_TRIPS[0];
 
   const stats = [
-    { label: 'Active Listings', value: '3', icon: 'package-variant', color: '#E8F5E9' },
-    { label: 'Pending Orders', value: '12', icon: 'cart-outline', color: '#E3F2FD' },
-    { label: 'Total Earnings', value: '₹42K', icon: 'cash', color: '#FFF8E1' },
+    { label: 'Active Listings', value: '3', icon: 'package-variant', color: '#E8F5E9', action: () => navigation.navigate('MyProducts') },
+    { label: 'Pending Orders', value: '12', icon: 'cart-outline', color: '#E3F2FD', action: () => navigation.navigate('PendingOrders') },
+    { label: 'Total Earnings', value: '₹42K', icon: 'cash', color: '#FFF8E1', action: () => Alert.alert('Total Earnings', 'Viewing earnings details...') },
   ];
 
   return (
@@ -51,11 +51,16 @@ export default function FarmerDashboardScreen({ navigation }: any) {
         {/* Quick Stats Banner */}
         <Animated.View entering={FadeInDown.delay(200).springify()} style={styles.statsRow}>
           {stats.map((s, i) => (
-            <View key={i} style={[styles.statCard, { backgroundColor: s.color }]}>
+            <TouchableOpacity 
+              key={i} 
+              style={[styles.statCard, { backgroundColor: s.color }]}
+              onPress={s.action}
+              activeOpacity={0.7}
+            >
               <Icon name={s.icon} size={28} color={colors.text} style={styles.statIcon} />
               <Text style={styles.statValue}>{s.value}</Text>
               <Text style={styles.statLabel}>{s.label}</Text>
-            </View>
+            </TouchableOpacity>
           ))}
         </Animated.View>
 

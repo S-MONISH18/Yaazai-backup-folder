@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { FadeInDown, FadeInUp, Layout } from 'react-native-reanimated';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { colors, spacing } from '../../theme';
 import { useAuth } from '../../context/AuthContext';
 
@@ -150,19 +151,19 @@ export default function DriverDashboardScreen({ navigation }: any) {
         <View style={styles.shortcutsRow}>
           <TouchableOpacity style={styles.shortcutCard} onPress={() => navigation.navigate('RegisterVehicle')}>
             <View style={[styles.sIconBg, styles.sIconBgCompliance]}>
-              <Text style={styles.sIcon}>📋</Text>
+              <Icon name="clipboard-text-outline" size={24} color="#1565C0" />
             </View>
             <Text style={styles.sLabel}>Compliance</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.shortcutCard} onPress={() => navigation.navigate('Vehicles')}>
             <View style={[styles.sIconBg, styles.sIconBgFleet]}>
-              <Text style={styles.sIcon}>🚛</Text>
+              <Icon name="truck-outline" size={24} color="#2E7D32" />
             </View>
             <Text style={styles.sLabel}>Fleet</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.shortcutCard} onPress={() => Alert.alert('Support')}>
             <View style={[styles.sIconBg, styles.sIconBgSupport]}>
-              <Text style={styles.sIcon}>🎧</Text>
+              <Icon name="headset" size={24} color="#E65100" />
             </View>
             <Text style={styles.sLabel}>Support</Text>
           </TouchableOpacity>

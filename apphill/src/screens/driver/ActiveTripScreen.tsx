@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
+import Icon from 'react-native-vector-icons/Feather';
 import ProofUpload from '../../components/ProofUpload';
 import PaymentBreakdown from '../../components/PaymentBreakdown';
 import colors from '../../theme/colors';
@@ -41,7 +42,7 @@ export default function ActiveTripScreen({ navigation }: any) {
       }
       setTripStatus('Completed');
     } else if (tripStatus === 'Completed') {
-      Alert.alert('Job Finalized ✅', 'Funds have been distributed. Thank you for your service!');
+      Alert.alert('Job Finalized', 'Funds have been distributed. Thank you for your service!');
       navigation.goBack();
     }
   };
@@ -66,7 +67,7 @@ export default function ActiveTripScreen({ navigation }: any) {
       <SafeAreaView edges={['top']} style={styles.header}>
         <View style={styles.headerTop}>
           <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
-            <Text style={styles.backEmoji}>⬅️</Text>
+            <Icon name="arrow-left" size={24} color={colors.text} />
           </TouchableOpacity>
           <Text style={styles.headerTitle}>Active Mission</Text>
           <View style={styles.liveBadge}>
@@ -85,7 +86,7 @@ export default function ActiveTripScreen({ navigation }: any) {
                   isCompleted && styles.completedDot,
                   isActive && styles.activeDot
                 ]}>
-                  {isCompleted && <Text style={styles.checkMark}>✓</Text>}
+                  {isCompleted && <Icon name="check" size={14} color="#FFF" />}
                 </View>
                 {index < STEPS.length - 1 && (
                   <View style={[
@@ -100,7 +101,7 @@ export default function ActiveTripScreen({ navigation }: any) {
         <Text style={styles.statusText}>{tripStatus.toUpperCase()}</Text>
       </SafeAreaView>
 
-      <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         {/* Trip Details Card */}
         <Animated.View entering={FadeInUp.delay(200)} style={styles.infoCard}>
           <View style={styles.infoRow}>
@@ -115,10 +116,16 @@ export default function ActiveTripScreen({ navigation }: any) {
           </View>
           <View style={styles.divider} />
           <View style={styles.routeBox}>
-            <Text style={styles.locationTitle}>📍 Pickup Point</Text>
+            <View style={styles.locationTitleRow}>
+              <Icon name="map-pin" size={16} color={colors.primary} />
+              <Text style={styles.locationTitle}>Pickup Point</Text>
+            </View>
             <Text style={styles.locationSub}>Siva's Farm, Pollachi, TN</Text>
             <View style={styles.verticalLine} />
-            <Text style={styles.locationTitle}>🏁 Destination</Text>
+            <View style={styles.locationTitleRow}>
+              <Icon name="flag" size={16} color={colors.primary} />
+              <Text style={styles.locationTitle}>Destination</Text>
+            </View>
             <Text style={styles.locationSub}>Salem Wholesale Market, TN</Text>
           </View>
         </Animated.View>
@@ -200,7 +207,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  backEmoji: { fontSize: 18 },
   headerTitle: {
     fontSize: 18,
     fontWeight: '800',
@@ -247,11 +253,6 @@ const styles = StyleSheet.create({
   completedDot: {
     backgroundColor: colors.primary,
   },
-  checkMark: {
-    color: '#FFF',
-    fontSize: 12,
-    fontWeight: '900',
-  },
   stepLine: {
     flex: 1,
     height: 3,
@@ -271,7 +272,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     padding: 24,
-    paddingBottom: 120,
+    paddingBottom: 24,
   },
   infoCard: {
     backgroundColor: '#FFF',
@@ -313,6 +314,11 @@ const styles = StyleSheet.create({
   routeBox: {
     gap: 4,
   },
+  locationTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
   locationTitle: {
     fontSize: 14,
     fontWeight: '800',
@@ -337,14 +343,10 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   actionContainer: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
     backgroundColor: '#FFF',
     paddingHorizontal: 24,
     paddingTop: 16,
-    paddingBottom: Platform.OS === 'ios' ? 40 : 20,
+    paddingBottom: Platform.OS === 'ios' ? 110 : 90,
     borderTopWidth: 1,
     borderColor: colors.borderLight,
   },

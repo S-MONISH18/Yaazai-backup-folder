@@ -12,6 +12,7 @@ import {
   StatusBar,
   Dimensions,
   ActivityIndicator,
+  Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { 
@@ -71,8 +72,14 @@ export default function LoginScreen({ navigation }: any) {
       {/* Premium Background Header */}
       <View style={styles.headerBg}>
         <Animated.View entering={FadeInUp.duration(1000).springify()} style={styles.logoContainer}>
-          <Icon name="leaf" style={styles.logoEmoji} color="#4CAF50" />
-          <Text style={styles.logoText}>SmartHill</Text>
+          <View style={styles.logoImageWrapper}>
+            <Image
+              source={require('../../assets/images/logo.png')}
+              style={styles.logoImage}
+              resizeMode="contain"
+            />
+          </View>
+          <Text style={styles.logoText}>Yaazai</Text>
           <Text style={styles.logoSubtext}>PREMIUM LOGISTICS</Text>
         </Animated.View>
       </View>
@@ -214,9 +221,23 @@ const styles = StyleSheet.create({
   logoContainer: {
     alignItems: 'center',
   },
-  logoEmoji: {
-    fontSize: 60,
-    marginBottom: 10,
+  logoImageWrapper: {
+    width: 110,
+    height: 110,
+    borderRadius: 26,
+    backgroundColor: '#FFFFFF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 14,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 10,
+    elevation: 8,
+  },
+  logoImage: {
+    width: 85,
+    height: 85,
   },
   logoText: {
     fontSize: 36,
